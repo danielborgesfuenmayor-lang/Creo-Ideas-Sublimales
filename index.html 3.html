@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creo Ideas Sublimables</title>
+    <style>
+        h1 {
+    color: #f701d6; /* Creo Ideas Sublimables */h1 
+}
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0cf3b9;
+            --dark: #05fac5;
+            --accent: #e607c0;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: #f4f4f4; }
+        header { background: var(--dark); color: white; padding: 1rem; text-align: center; position: sticky; top: 0; z-index: 100; }
+        
+        .container { padding: 15px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        
+        .card { background: white; border-radius: 10px; padding: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; }
+        .price { font-size: 1.5rem; color: var(--accent); font-weight: bold; }
+        
+        .btn { border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; margin: 5px; width: 100%; font-weight: bold; }
+        .btn-add { background: var(--accent); color: white; }
+        .btn-wa { background: var(--primary); color: white; text-decoration: none; display: inline-block; }
+        
+        #cart-panel { background: white; padding: 20px; border-top: 2px solid #ddd; position: fixed; bottom: 0; width: 100%; display: none; }
+        .bank-info { background: #e9ecef; padding: 10px; border-radius: 5px; font-size: 0.9rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Creo Ideas Sublimables</h1>
+    <p> <n>Diseño y Estilo en tus manos</n></p>
+    <style>
+        p {
+    color: #f7d201; /* Diseño y Estilo en tus manos */p
+}
+    </style>
+</header>
+
+<div class="container">
+    <!-- Producto 1 -->
+    <div class="card">
+        <h3>Camiseta Personalizada</h3>
+        <p>Sublimación de alta calidad.</p>
+        <p class="price">$15.00</p>
+        <button class="btn btn-add" onclick="addToCart('Camiseta', 15)">Añadir al carrito</button>
+        <a href="https://wa.me/584246656302?text=Hola!%20Deseo%20información%20sobre%20la%20Camiseta" class="btn btn-wa">Consultar por WhatsApp</a>
+    </div>
+
+    <!-- Producto 2 -->
+    <div class="card">
+        <h3>Taza de Cerámica</h3>
+        <p>Diseños exclusivos sublimados.</p>
+        <p class="price">$8.00</p>
+        <button class="btn btn-add" onclick="addToCart('Taza', 8)">Añadir al carrito</button>
+        <a href="https://wa.me/584246656302?text=Hola!%20Deseo%20información%20sobre%20la%20Taza" class="btn btn-wa">Consultar por WhatsApp</a>
+    </div>
+</div>
+
+<div id="cart-panel">
+    <h3>Tu Pedido</h3>
+    <div id="cart-items"></div>
+    <div class="bank-info">
+        <strong>Datos de Pago:</strong><br>
+        Banco: Banco Nacional de Credito <br>
+        Número: 18823029 <br>
+        Teléfono: +58 424-6656302
+    </div>
+    <button class="btn" style="background: #070be6; color: white;">Confirmar Compra</button>
+    <button class="btn" style="background: #dc3545; color: white;" onclick="cancelPay()">Cancelar Pago / Salir</button>
+</div>
+
+<script>
+    let cart = [];
+    
+    function addToCart(name, price) {
+        cart.push({name, price});
+        document.getElementById('cart-panel').style.display = 'block';
+        renderCart();
+    }
+
+    function renderCart() {
+        const div = document.getElementById('cart-items');
+        div.innerHTML = cart.map(item => `<p>${item.name} - $${item.price}</p>`).join('');
+    }
+
+    function cancelPay() {
+        cart = [];
+        document.getElementById('cart-panel').style.display = 'none';
+        alert("Pago cancelado. El carrito está vacío.");
+    }
+</script>
+
+</body>
+<style>
+    /* Estilo para el panel de opciones oculto */
+.options-panel {
+    display: none; /* Oculto por defecto */
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 10px;
+    margin-top: 10px;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.btn-options {
+    background: #6c757d;
+    color: white;
+}
+
+/* Clase para mostrar el panel con JavaScript */
+.show {
+    display: block !important;
+}
+</style>
+<body>
+    <div class="card">
+    <h3>Gorra Sublimada</h3>
+    <p class="price">$15.00</p>
+    
+    <!-- Botón para ver opciones -->
+    <button class="btn btn-options" onclick="toggleOptions('opt-franela')">
+        <i class="fas fa-cog"></i> Ver Opciones
+    </button>
+
+    <!-- Panel de opciones del producto -->
+    <div id="opt-franela" class="options-panel">
+        <strong>Tallas disponibles:</strong><br>
+        <select id="talla-franela">
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+        </select><br><br>
+        <strong>Material:</strong> Poliéster tacto algodón.<br>
+        <strong>Técnica:</strong> Sublimación A3.
+    </div>
+
+    <button class="btn btn-add" onclick="addToCart('Franela', 15)">Añadir al carrito</button>
+    <a href="https://wa.me/04246656302" class="btn btn-wa">Consultar WhatsApp</a>
+</div>
+</body>
+<script>
+    function toggleOptions(id) {
+    // Busca el panel de opciones por su ID
+    let panel = document.getElementById(id);
+    
+    // Si está oculto lo muestra, si está visible lo oculta
+    if (panel.classList.contains('show')) {
+        panel.classList.remove('show');
+    } else {
+        panel.classList.add('show');
+    }
+}
+</script>
+<header>
+    <section class="hero-ads">
+    <div class="hero-content">
+        <span class="badge">Nuevo</span>
+        <h2>¡Tu imaginación en cualquier superficie!</h2>
+        <p>Sublimación premium en tazas, franelas y más. Diseños 100% personalizados.</p>
+        <button class="btn btn-promo" onclick="location.href='#productos'">Ver Catálogo</button>
+    </div>
+</section>
+</header>
+<style>
+    .hero-ads {
+    background: linear-gradient(45deg, #fa02fa, #f7be03); /* Degradado moderno */
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    border-radius: 0 0 30px 30px;
+    margin-bottom: 30px;
+}
+
+.hero-content h2 {
+    font-size: 2.5rem;
+    margin: 10px 0;
+}
+
+.badge {
+    background: #ffde59;
+    color: black;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.btn-promo {
+    background: white;
+    color: #2575fc;
+    width: auto !important;
+    padding: 12px 30px !important;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+</style>
+<div class="promo-grid">
+    <div class="promo-card">
+        <i class="fas fa-shipping-fast"></i>
+        <h4>Envío Gratis</h4>
+        <p>En pedidos mayores a $30</p>
+    </div>
+    <div class="promo-card" style="background: #fa02b0; color: rgb(12, 0, 0);">
+        <i class="fas fa-percentage"></i>
+        <h4>Oferta de Mes</h4>
+        <p>20% OFF en Tazas Mundiales</p>
+    </div>
+</div>
+<style>
+.promo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 0 15px;
+    margin-bottom: 30px;
+}
+
+.promo-card {
+    background: rgb(252, 5, 198);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.promo-card i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+</style>
+<div class="card payment-card">
+    <h3>Finalizar Pago Online</h3>
+    <p>Aceptamos tarjetas de crédito y PayPal</p>
+    
+    <!-- Este es el contenedor donde aparecerá el botón real -->
+    <div id="Mercantil-button-container"></div>
+</div>
+
+<!-- Script de PayPal (Cargar antes del cierre de body) -->
+<script src="https://www.#Mercantil-button-container.com/sdk/js?client-id=test&currency=USD"></script>
+
+<script>
+    paypal.Buttons({
+        createOrder: function(data, actions) {
+            return actions.order.create({
+                purchase_units: [{
+                    amount: {
+                        value: '15.00' // Aquí pones el total del carrito
+                    }
+                }]
+            });
+        },
+        onApprove: function(data, actions) {
+            return actions.order.capture().then(function(details) {
+                alert('¡Pago completado por ' + details.payer.name.given_name + '!');
+                // Aquí podrías enviar un mensaje automático a tu WhatsApp
+            });
+        }
+    }).render('#Mercantil-button-container');
+</script>
+<input>
+<div id="login-container">
+    <h2>Iniciar Sesión</h2>
+    <input type="text" id="username" placeholder="Usuario">
+    <input type="password" id="password" placeholder="Contraseña">
+    <button onclick="iniciarSesion()">Entrar</button>
+</div>
+<script>
+function iniciarSesion() {
+              // 1. Capturamos los valores de los inputs
+                  const usuario = document.getElementById('username').value;
+                const contrasena = document.getElementById('password').value;
+
+             // 2. Validación simple (Esto es solo de ejemplo)
+            if (usuario === "admin" && contrasena === "1234") {
+            alert("¡Bienvenido, " + usuario + "!");
+             window.location.href = "inicio.html"; // Redirige a otra página
+          } else {
+            alert("Usuario o contraseña incorrectos");
+        }
+}
+</script>
+</html>
